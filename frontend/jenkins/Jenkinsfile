@@ -106,7 +106,7 @@ spec:
           def envConfig = [
             testing: [
               imageName    : 'theenathayalan10/sample-fe',
-              tagName      : 'dev',
+              tagName      : 'devlatest',
               buildEnv     : 'test',
               dockerfile   : 'docker/Dockerfile',
               k8sNamespace : 'sample-test',
