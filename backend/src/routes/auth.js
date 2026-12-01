@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { db } from '../db.js';
 import { JWT_SECRET, JWT_EXPIRES_IN } from '../config.js';
+import { requireAuth } from '../middleware/auth.js';
 
 const router = Router();
 
@@ -32,14 +33,32 @@ router.post('/register', (req, res) => {
 });
 
 // POST /api/login  { username, password }
+// Success -> 200 { success: true, message, token, user }
+// Failure -> 400 (missing fields) / 401 (invalid user or password) { success: false, message }
 router.post('/login', (req, res) => {
   const username = String(req.body?.username ?? '').trim();
   const password = String(req.body?.password ?? '');
+  if (!username || !password) {
+    return res.status(400).json({ success: false, message: 'Username and password are required' });
+  }
   const user = db.findOne('users', (u) => u.username.toLowerCase() === username.toLowerCase());
   if (!user || !bcrypt.compareSync(password, user.passwordHash)) {
-    return res.status(401).json({ message: 'Invalid username or password' });
+    return res.status(401).json({ success: false, message: 'Invalid username or password' });
   }
-  res.json({ token: issueToken(user), user: publicUser(user) });
+  res.json({
+    success: true,
+    message: 'Login successful',
+    token: issueToken(user),
+    user: publicUser(user),
+  });
+});
+
+// GET /api/verify  (Authorization: Bearer <token>)
+// Lets the frontend check whether a stored token is still valid.
+router.get('/verify', requireAuth, (req, res) => {
+  const user = db.findById('users', req.user.id);
+  if (!user) return res.status(401).json({ success: false, message: 'User no longer exists' });
+  res.json({ success: true, user: publicUser(user) });
 });
 
 export default router;

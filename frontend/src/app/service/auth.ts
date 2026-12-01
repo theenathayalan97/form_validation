@@ -6,6 +6,8 @@ export const API_URL = 'http://localhost:8000/api';
 const TOKEN_KEY = 'token';
 
 export interface AuthResponse {
+  success: boolean;
+  message: string;
   token: string;
   user: { id: string; username: string };
 }
@@ -26,6 +28,11 @@ export class Auth {
     return this.http
       .post<AuthResponse>(`${API_URL}/register`, data)
       .pipe(tap((res) => localStorage.setItem(TOKEN_KEY, res.token)));
+  }
+
+  // Asks the backend whether the stored token is still valid.
+  verify(): Observable<{ success: boolean; user: AuthResponse['user'] }> {
+    return this.http.get<{ success: boolean; user: AuthResponse['user'] }>(`${API_URL}/verify`);
   }
 
   logout(): void {

@@ -1,0 +1,32 @@
+# Dependencies — never send to build context
+node_modules
+npm-debug.log
+
+# Version control
+.git
+.gitignore
+
+# CI/CD — not needed inside image
+jenkins/
+k8s/
+
+# Docs
+*.md
+LICENSE
+
+# Local env files
+.env
+.env.*
+*.local
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# OS
+.DS_Store
+Thumbs.db

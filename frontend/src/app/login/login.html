@@ -6,12 +6,21 @@
         <form [formGroup]="loginAddForm" (ngSubmit)="login()">
             <div class="username">
                 <input type="text" placeholder="username" formControlName="username">
+                @if (loginAddForm.get('username')?.touched && loginAddForm.get('username')?.invalid) {
+                    <p class="field-error">Username is required</p>
+                }
             </div>
             <div class="password">
                 <input type="password" placeholder="password" formControlName="password">
+                @if (loginAddForm.get('password')?.touched && loginAddForm.get('password')?.invalid) {
+                    <p class="field-error">Password is required</p>
+                }
             </div>
+            @if (errorMessage()) {
+                <p class="login-error">{{ errorMessage() }}</p>
+            }
             <div class="button">
-                <button type="submit">Login</button>
+                <button type="submit" [disabled]="loading()">{{ loading() ? 'Logging in...' : 'Login' }}</button>
             </div>
         </form>
     </div>

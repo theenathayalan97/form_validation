@@ -64,3 +64,24 @@
     scale: calc(1.05);
 }
 
+
+.field-error{
+    color: #ff8a80;
+    font-size: 14px;
+    margin: 5px 0 0;
+}
+
+.login-error{
+    color: #ff5252;
+    background-color: rgba(255, 82, 82, 0.12);
+    border: 1px solid #ff5252;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 20px 0 0;
+    width: 290px;
+}
+
+.rightside button:disabled{
+    opacity: 0.6;
+    cursor: not-allowed;
+}
