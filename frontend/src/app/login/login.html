@@ -1,0 +1,18 @@
+<div class="main">
+    <div class="leftside">
+        <img src="login.png" alt="">
+    </div>
+    <div class="rightside">
+        <form [formGroup]="loginAddForm" (ngSubmit)="login()">
+            <div class="username">
+                <input type="text" placeholder="username" formControlName="username">
+            </div>
+            <div class="password">
+                <input type="password" placeholder="password" formControlName="password">
+            </div>
+            <div class="button">
+                <button type="submit">Login</button>
+            </div>
+        </form>
+    </div>
+</div>

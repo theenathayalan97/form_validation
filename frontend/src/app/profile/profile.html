@@ -1,0 +1,66 @@
+<div class="main">
+    <div class="topbar">
+        <button type="button" class="logout" (click)="logout()">Logout</button>
+    </div>
+    <div class="card">
+        <div class="card-left">
+            <div class="profile-photo">
+                <img src="profile.png" alt="">
+            </div>
+        </div>
+        <div class="card-right">
+            <div class="profile-details">
+                <form [formGroup]="profileDetails" (ngSubmit)="profile_update()">
+                    <div class="detail-box">
+                        <input type="text" placeholder="Name" formControlName="name" >
+                        <input type="text" placeholder="Place" formControlName="place" >
+                        <input type="text" placeholder="City" formControlName="city" >
+                        <input type="text" placeholder="Description" formControlName="description" >
+                    </div>
+                    @if (error()) {
+                        <p class="error">{{ error() }}</p>
+                    }
+                    <div class="submit">
+                        <button type="submit">{{ editingId() ? 'update' : 'create' }}</button>
+                        @if (editingId()) {
+                            <button type="button" class="cancel" (click)="resetForm()">cancel</button>
+                        }
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="list">
+        <h2>Profiles</h2>
+        @if (profiles().length === 0) {
+            <p class="empty">No profiles yet. Fill in the form above and click create.</p>
+        } @else {
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Place</th>
+                        <th>City</th>
+                        <th>Description</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (p of profiles(); track p.id) {
+                        <tr [class.active]="p.id === editingId()">
+                            <td>{{ p.name }}</td>
+                            <td>{{ p.place }}</td>
+                            <td>{{ p.city }}</td>
+                            <td>{{ p.description }}</td>
+                            <td class="actions">
+                                <button type="button" (click)="edit(p)">Edit</button>
+                                <button type="button" class="danger" (click)="remove(p)">Delete</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
