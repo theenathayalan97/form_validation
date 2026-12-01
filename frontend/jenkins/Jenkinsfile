@@ -64,6 +64,10 @@ spec:
     }
   }
 
+   triggers {
+        githubPush()
+    }
+
   // parameters {
   //   choice(
   //     name: 'ENVIRONMENT',
