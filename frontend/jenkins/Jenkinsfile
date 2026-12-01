@@ -107,7 +107,7 @@ spec:
             testing: [
               imageName    : 'theenathayalan10/sample-fe',
               tagName      : 'devlatest',
-              buildEnv     : 'testing',
+              buildEnv     : 'test',
               dockerfile   : 'docker/Dockerfile',
               k8sNamespace : 'sample-test',
               k8sDeployment: 'sample-fe-test',
