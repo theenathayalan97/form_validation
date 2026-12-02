@@ -36,6 +36,7 @@ export class Login implements OnInit {
     }
 
     this.loading.set(true);
+    console.log("login credential")
     this.auth.login(this.loginAddForm.value).subscribe({
       next: () => {
         this.loading.set(false);
